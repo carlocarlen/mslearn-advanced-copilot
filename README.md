@@ -16,7 +16,7 @@ The current API is not exposing country/{country} which needs to be implemented 
 
 As with any implementation, this addition should include at least one test function to work with the pytest runner and test framework. 
 
-### 🛠 Step 1: Add a new route 
+### 🛠 Step 1: Add a new route
 On our first exercise we will create a new route in our API. Go to the main.py file, and by using the inline chat with the following command `ctrl` + `i` (on Windows) or  `cmd` + `i`(on Mac) ask GitHub Copilot to help you create a new API that shows you the cities of a country. 
 
 `> Create a new route that exposes the cities of a country.`
@@ -33,6 +33,10 @@ def cities(country: str):
 
 ```
 Note: Try your new route and refine your prompt until the result is as desired.
+`GET /countries/{country}` returns the country's cities as a JSON list and
+matches country names without regard to case. A country that is not in the
+dataset returns `404 Not Found` with a detail message identifying the unknown
+country, for example `{"detail": "Country 'Unknown' not found"}`.
 
 ### 🔎 Step 2: Create a test
 Now that you have created a new route, let's create a test with Copilot Chat for this route that uses Spain as the country. Remember to select your code and ask Copilot Chat to help you with this specific API that we just have created.

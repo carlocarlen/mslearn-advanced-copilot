@@ -1,6 +1,6 @@
 import json
 from os.path import dirname, abspath, join
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -29,6 +29,37 @@ def root():
 @app.get('/countries')
 def countries():
     return list(data.keys())
+
+
+@app.get(
+    '/countries/{country}',
+    responses={
+        404: {
+            "description": "Country not found",
+            "content": {
+                "application/json": {
+                    "example": {"detail": "Country 'Unknown' not found"}
+                }
+            },
+        }
+    },
+)
+def cities(country: str):
+    """
+    Return the cities available for a country.
+
+    Country matching is case-insensitive. Unknown countries return HTTP 404.
+    """
+    matched_country = next(
+        (name for name in data if name.casefold() == country.casefold()),
+        None,
+    )
+    if matched_country is None:
+        raise HTTPException(
+            status_code=404,
+            detail=f"Country '{country}' not found",
+        )
+    return list(data[matched_country].keys())
 
 
 @app.get('/countries/{country}/{city}/{month}')
