@@ -30,6 +30,10 @@ def root():
 def countries():
     return list(data.keys())
 
+# Add a new route to list the available cities of a country
+@app.get('/countries/{country}/cities')
+def cities(country: str):
+    return list(data[country].keys())
 
 @app.get('/countries/{country}/{city}/{month}')
 def monthly_average(country: str, city: str, month: str):
